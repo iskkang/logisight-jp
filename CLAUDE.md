@@ -75,7 +75,7 @@ These override any default behavior. Violations are deployment blockers.
 - 더미·임의 수치로 실데이터 행세 금지 — 데이터 없으면 "데이터 수집 중" 표시.
 
 **Unit & display rules**
-- 항공 운임 USD 단독 표기 금지 — 표기 4요소 필수: `USD/kg값 + KRW환산 + 적용환율 + 환율기준일`.
+- 항공 운임 USD 단독 표기 금지 — 표기 4요소 필수: `USD/kg값 + JPY환산 + 적용환율 + 환율기준일`.
 - `kita_air_rates`의 `kg100/300/500`은 USD/kg 원본 (KITA 발표 원본, 변환값 아님). 정렬·백분위·MoM은 USD 기준.
 - `chg100/300/500`, `teu_chg/feu_chg`는 MoM 변동률(%). `±X%` 형식으로 표시.
 - Ocean(해상)과 Air(항공)는 절대 단일 정렬 테이블에 혼합 금지 — mode-group 분리 필수.
@@ -90,8 +90,7 @@ These override any default behavior. Violations are deployment blockers.
 
 **Personalization (개인화 제거 — v1.1)**
 - 사용자별 상태 없음. Watchlist·저장된 화면·`WatchlistStore`·필터 `localStorage` 전부 금지. 화면 상태는 URL 쿼리만으로 결정.
-- `/dashboard` 주요 노선은 코드 상수 `KEY_LANES`(MTL 선정, 전체 방문자 공통). 범위 토글 없음, admin 편집은 백로그.
-- 경보 영향 노선 수는 `경보 영향 노선 ∩ KEY_LANES`로 계산("영향 주요 노선 수").
+- `/dashboard` 는 전체 방문자 공통. 범위 토글 없음. (`KEY_LANES` 는 logisight-core 전용 상수 — 이 저장소엔 없다.)
 - 모든 방문자가 동일 화면 → 대시보드 라우트는 사용자 무관 SSR 캐싱 가능(캐시 전략에 반영).
 
 **Phase 6 — 인텔리전스 레이어 (forecasts)** · 상세: `docs/superpowers/specs/2026-06-06-phase6-intelligence-layer-design.md`
@@ -103,4 +102,25 @@ These override any default behavior. Violations are deployment blockers.
 
 **Scope**
 - 이 작업 지시문 범위 밖 리팩터링·라이브러리 교체·페이지 삭제 금지.
-- 기존 `/news`, `/article`, `/industries` 기능 회귀 금지.
+- 기존 `/news`, `/article` 기능 회귀 금지. (`/industries` 는 logisight-core 에만 있다.)
+
+**Commands**
+```bash
+npx vite build                    # 빌드 (~45초)
+npx tsc --noEmit -p tsconfig.json # 타입 체크
+node scripts/publish-jp-posts.mjs --check   # 편집 기사 검증
+```
+
+**이 머신의 함정**
+- `core.autocrlf` 로 체크아웃이 CRLF 로 떨어지고 prettier 가 모든 줄을 `Delete ␍` 로 잡는다.
+  `git stash pop` 뒤 lint 오류가 0 → 415건으로 뛴다. 내 수정 탓이 아니다.
+  lint 로 판정하려면 변경한 줄 번호만 보거나 LF 로 정규화한 뒤 본다.
+- `tsc` 는 사전 존재 오류를 낸다(`ws` 타입 누락, climate·eurasia 직렬화). 건드린 파일만 걸러 본다.
+
+**콘텐츠**
+- 편집 기사는 `content/jp-posts/<slug>.json` → main 머지 → `publish-jp-posts.yml` →
+  `maritime_news(lang=ja)` → `/news`·`/article/<slug>`. **머지가 편집자의 검수다.**
+  본문에서 참조한 `/news-images/…` 이미지가 `public/` 에 없으면 검증이 막힌다.
+- 데이터 페이지의 `実務アクション` 한 줄은 `ActionNote`(`components/jp/JpPage.tsx`) 하나로만 정의한다.
+  **월별로 바뀌는 수치를 문구에 넣지 않는다** — 다음 달에 거짓이 된다. 조건부 어법으로 고정한다.
+- 기사 하단 `/benchmark` CTA 는 전 기사 공통(`JpArticle.tsx`). 기사별로 가르지 않는다.
