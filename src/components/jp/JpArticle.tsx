@@ -132,6 +132,28 @@ export function JpArticle({
         )}
       </article>
 
+      {/*
+        記事の下に置く転換口。記事は「何が起きたか」で終わるので、読んだ人が自社の数字で
+        確かめる先が無いと、そこで終わる。全記事に同じものを出す —— 記事ごとに出し分けると
+        どの記事に付いているか編集側が把握できなくなる。
+        行き先は /benchmark に固定。円ベースと契約通貨ベースの差は日本銀行の公表値だけで
+        出せるので、ここが当サイトで他に替えられない機能である。
+      */}
+      <aside className="mt-12 max-w-[760px] border border-[#d5d9de] bg-[#f7f8f9] px-5 py-4">
+        <p className="text-[14px] font-bold text-[#0b2d52]">運賃の上がり方を、運賃と為替に分ける</p>
+        <p className="mt-1.5 text-[12.5px] leading-[1.8] text-[#3c4652]">
+          日本銀行は同じ系列を円ベースと契約通貨ベースの二つで公表している。円ベースには為替が乗り、
+          契約通貨ベースには乗らない。差はそのまま為替の分である。自社の契約開始月を入れると、
+          値上げ要求のうち運賃以外がどれだけかが数字で出る。
+        </p>
+        <Link
+          to="/benchmark"
+          className="mt-3 inline-block border border-[#0b2d52] px-4 py-2 text-[12.5px] font-bold text-[#0b2d52] hover:bg-[#0b2d52] hover:text-white"
+        >
+          自社の航路で運賃と為替を分けて見る →
+        </Link>
+      </aside>
+
       {related.length > 0 && (
         <section className="mt-12 max-w-[760px]">
           <h2 className="border-b-2 border-[#0b2d52] pb-1.5 text-[13px] font-bold text-[#0b2d52]">
