@@ -10,6 +10,7 @@ import { HomeFooter } from "@/components/home/HomeFooter";
 import { publishedForecastsQueryOptions, forecastSeriesQueryOptions, MODULE_LABEL, type Forecast, type ForecastSeries } from "@/lib/api/forecasts";
 import { eurasiaRailBriefQueryOptions } from "@/lib/api/eurasia-rail-brief";
 import { GeoArticleSchema } from "@/components/geo/GeoArticleSchema";
+import { ActionNote, Em } from "@/components/jp/JpPage";
 import {
   DIR_META,
   applyFilter,
@@ -473,6 +474,11 @@ export function LogisightForecast() {
               dateModified: geo.latestDate,
             }}
           />
+
+          <ActionNote>
+            方向の見通しは当たり外れがあります。単独で判断材料にせず、
+            <Em>長期契約の更新時期を決める</Em>ときに、直近の実績サンプルと併せて参照してください。
+          </ActionNote>
 
           <Kpis kpis={kpis} />
           <TrendBlock trend={trend} />

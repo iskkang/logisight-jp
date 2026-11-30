@@ -12,7 +12,7 @@ import {
   YAxis,
 } from "recharts";
 
-import { Chip, JpPage, SecTitle } from "@/components/jp/JpPage";
+import { Chip, Em, JpPage, SecTitle } from "@/components/jp/JpPage";
 import { LoginGate } from "@/components/jp/LoginGate";
 import { benchmark, benchmarkQueryOptions, pct, type BenchmarkPoint } from "@/lib/api/benchmark";
 import type { ValuePair } from "@/lib/api/benchmark.functions";
@@ -193,6 +193,12 @@ export function FreightBenchmark() {
       crumbs={[{ label: "ホーム", to: "/" }, { label: "物流費ベンチマーク" }]}
       title="物流費ベンチマーク — 値上げの何%が為替か"
       lead="契約した時点から今までに市場が何%動いたかを出し、その内訳を運賃要因と為替要因に分けます。為替ぶんは相手の原価が上がったわけではないため、交渉での扱いが変わります。"
+      action={
+        <>
+          算出された為替寄与分は、フォワーダーとの<Em>決済通貨・請求タイミングの見直し</Em>を
+          申し入れる際の根拠資料として、そのまま使えます。値上げ要求の何割が運賃以外かを数字で示せます。
+        </>
+      }
       meta={
         <>
           <Chip label="最新月" value={jaPeriod(latest)} />

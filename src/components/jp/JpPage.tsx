@@ -49,6 +49,7 @@ export function JpPage({
   title,
   lead,
   meta,
+  action,
   children,
 }: {
   crumbs: Crumb[];
@@ -56,6 +57,13 @@ export function JpPage({
   lead?: string;
   /** 対象月・出典など。見出しの直下に小さく置く。 */
   meta?: ReactNode;
+  /**
+   * そのページの数字を見た荷主が「次に何をするか」の一行。
+   * 指標は「何が上がったか」までしか言わない。見積の直し方・リードタイムの取り方まで
+   * 繋がっていないと、読んだ人は数字を控えて終わる。だから全データページの同じ位置に置く。
+   * 月で変わる数値は書かない —— 書くと翌月に嘘になる。条件つきの言い方で固定する。
+   */
+  action?: ReactNode;
   children: ReactNode;
 }) {
   return (
@@ -69,12 +77,35 @@ export function JpPage({
           {lead && <p className="mt-2 max-w-[720px] text-[13.5px] leading-[1.75] text-[#4a5462]">{lead}</p>}
           {meta && <div className="mt-3 flex flex-wrap items-center gap-2">{meta}</div>}
         </div>
+        {action && <ActionNote>{action}</ActionNote>}
         {children}
       </main>
 
       <JpFooter />
     </div>
   );
+}
+
+/**
+ * データの下に置く「次に何をするか」の帯。JpPage の action から呼ばれるほか、
+ * JpPage を使っていないページ(鉄道・リスク・見通し)から直接呼ぶ。
+ * 見た目を1か所に閉じ込めるため、帯の定義はここだけに置く。
+ */
+export function ActionNote({ children }: { children: ReactNode }) {
+  return (
+    <section
+      aria-label="実務アクション"
+      className="mt-4 border-l-[3px] border-[#8a5a00] bg-[#fdf9f2] px-4 py-3"
+    >
+      <p className="text-[11.5px] font-bold tracking-[0.04em] text-[#8a5a00]">実務アクション</p>
+      <p className="mt-1 text-[13px] leading-[1.8] text-[#3c4652]">{children}</p>
+    </section>
+  );
+}
+
+/** 実務アクション文の中で、荷主が実際に動かす対象を立てる。 */
+export function Em({ children }: { children: ReactNode }) {
+  return <strong className="font-bold text-[#1a1f26]">{children}</strong>;
 }
 
 /** 対象月などの小さなラベル。 */

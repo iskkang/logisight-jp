@@ -1,6 +1,6 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 
-import { Chip, JpPage, SecTitle } from "@/components/jp/JpPage";
+import { Chip, Em, JpPage, SecTitle } from "@/components/jp/JpPage";
 import { LoginGate } from "@/components/jp/LoginGate";
 import { PortTotalChart, PortYoyChart } from "@/components/jp/PortChart";
 import {
@@ -46,6 +46,12 @@ export function LogisightPorts() {
       crumbs={[{ label: "ホーム", to: "/" }, { label: "港湾" }]}
       title="主要6港 コンテナ取扱量"
       lead="東京・横浜・名古屋・神戸・大阪・川崎の外国貿易コンテナ取扱量です。合計はこの6港の合計であり、全国計ではありません。"
+      action={
+        <>
+          主要6港の取扱量は大きく振れていません。数量が詰まっていない局面では、港湾混雑よりも
+          <Em>内陸接続と通関リードタイム</Em>の点検を先に回したほうが、遅延の芽を早く拾えます。
+        </>
+      }
       meta={
         period ? (
           <>

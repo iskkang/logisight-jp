@@ -10,6 +10,7 @@ import { railMapQueryOptions } from "@/lib/api/rail-map";
 import type { RailCorridorsGeoJSON } from "@/lib/api/rail-map.functions";
 import { STATUS_COLORS } from "@/lib/railMap";
 import { GeoArticleSchema } from "@/components/geo/GeoArticleSchema";
+import { ActionNote, Em } from "@/components/jp/JpPage";
 
 function formatScore(score: number | null): string {
   return score == null ? "-" : String(score);
@@ -201,6 +202,15 @@ export function RailAmericasMap() {
               船社アドバイザリーとニュースの監視にもとづく。緑=出典を確認し、報告された支障なし。灰=公開情報が限られる。
             </p>
           </div>
+
+          {/* 遅延・注意の回廊が実際にあるときだけ出す。常時出すと文面が効かなくなる。 */}
+          {summary.counts.delayed + summary.counts.watch + summary.counts.severe > 0 && (
+            <ActionNote>
+              遅延・注意の回廊を通る北米向け貨物は、通常のリードタイムに
+              <Em>3〜4日の余裕</Em>を見込んでください。内陸の滞留は船側の遅れと違い、
+              到着後に発生するため船積み段階では見えません。
+            </ActionNote>
+          )}
 
           <div className="rounded-lg border border-[#d8dfe9] bg-[#f8fafc] p-4">
             <div className="text-[13px] font-bold text-[#1a2433]">状態の要約</div>

@@ -1,6 +1,6 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 
-import { Chip, JpPage, SecTitle } from "@/components/jp/JpPage";
+import { Chip, Em, JpPage, SecTitle } from "@/components/jp/JpPage";
 import { LoginGate } from "@/components/jp/LoginGate";
 import { SppiChart } from "@/components/jp/SppiChart";
 import {
@@ -71,6 +71,13 @@ export function LogisightJpRates() {
       crumbs={[{ label: "ホーム", to: "/" }, { label: "運賃" }]}
       title="企業向けサービス価格指数 — 運輸関連"
       lead="円ベースと契約通貨ベースを分けて掲載しています。円ベースには為替要因が入っており、運賃そのものの動きに近いのは契約通貨ベースです。"
+      action={
+        <>
+          SPPI は実契約に対する遅行指標です。見積の更新時期が近い航路は、円ベースの水準だけでなく
+          <Em>契約通貨ベースの推移</Em>を先に確認してください。上がった分のうち運賃そのものは
+          どれだけかが、そこで分かれます。
+        </>
+      }
       meta={
         period ? (
           <>

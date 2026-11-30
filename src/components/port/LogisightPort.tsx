@@ -8,6 +8,7 @@ import { HomeNav } from "@/components/home/HomeNav";
 import { HomeFooter } from "@/components/home/HomeFooter";
 import { CargoImpactPanel } from "@/components/port/CargoImpactPanel";
 import { GeoArticleSchema } from "@/components/geo/GeoArticleSchema";
+import { ActionNote, Em } from "@/components/jp/JpPage";
 import { DataMeta } from "@/components/ui/DataMeta";
 import { DATASET_SOURCE } from "@/lib/dataSources";
 import { policiesQueryOptions } from "@/lib/api/policies";
@@ -217,6 +218,11 @@ export function LogisightPort() {
             <Pill c="bg-[#16a34a]">ホルムズ通航 <b className="lsg-mono font-semibold text-[#1a2433]">{hormuz.crossingCount == null ? NA : `${hormuz.crossingCount}隻`}</b></Pill>
             <Pill c="bg-[#16a34a]">DB イベント <b className="lsg-mono font-semibold text-[#1a2433]">{policies.length}件 · 予定 {upcoming30}件</b></Pill>
           </div>
+
+          <ActionNote>
+            遅延率が上がっている寄港地を含む航路は、<Em>フリータイム延長の事前交渉</Em>を
+            先に入れてください。滞留が起きてからの交渉は、デマレージが発生した後になります。
+          </ActionNote>
 
           {impactOpen && <CargoImpactPanel />}
 

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 
-import { Chip, JpPage } from "@/components/jp/JpPage";
+import { Chip, Em, JpPage } from "@/components/jp/JpPage";
 import { HS_TERMS } from "@/lib/api/hs-dictionary";
 import { classifyInput, dotted, hsLinesQueryOptions } from "@/lib/api/hs-lines";
 
@@ -32,6 +32,12 @@ export function JpHs() {
       crumbs={[{ label: "ホーム", to: "/" }, { label: "HSコード" }]}
       title="HSコード対照 — 日本の品目番号から米国のHTSラインへ"
       lead="輸出統計品目番号(9桁)を入れると、米国側で該当する HTS ライン(10桁)を並べます。頭6桁は国際共通なので、そこで両者がつながります。税率は扱いません。"
+      action={
+        <>
+          輸出単価が上がる局面ほど、通関差し止めの滞留コストが重くなります。対米の主力品目は
+          <Em>出荷前に HTS ラインを照合</Em>し、分類の齟齬を先に消してください。
+        </>
+      }
       meta={data?.asOf ? <Chip label="原簿" value={`${data.asOf} 時点`} /> : undefined}
     >
       <div className="py-6">
