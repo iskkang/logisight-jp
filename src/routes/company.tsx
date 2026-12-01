@@ -132,7 +132,7 @@ const COPY: Record<Lang, Copy> = {
       { h: "仕向地", p: "中央アジア・ロシア" },
     ],
     partnerTitle: "フォワーダーとの連携",
-    quote: "お客様は、パートナーのもの。",
+    quote: "ニュートラルな日本側パートナー。",
     quoteSub: "日本側の業務を担当し、パートナーのお客様に直接営業することはありません。",
     record: "米国・韓国・中南米・中国のフォワーダーの日本側パートナーを務めています。",
     steps: [
@@ -225,7 +225,7 @@ const COPY: Record<Lang, Copy> = {
       { h: "Destination", p: "Central Asia & Russia" },
     ],
     partnerTitle: "Working with forwarders",
-    quote: "Your customers stay yours.",
+    quote: "A neutral Japan-side partner.",
     quoteSub: "We handle the Japan side and never approach our partners' customers directly.",
     record: "Japan-side partner for forwarders from the US, Korea, Latin America and China.",
     steps: [
@@ -304,7 +304,7 @@ const COPY: Record<Lang, Copy> = {
       { h: "目的地", p: "中亚・俄罗斯" },
     ],
     partnerTitle: "与货代同行合作",
-    quote: "贵司的客户，始终是贵司的。",
+    quote: "中立的日本端合作伙伴。",
     quoteSub: "我们只负责日本端操作，不会直接联系合作伙伴的客户。",
     record: "目前担任美国、韩国、拉美和中国货代的日本端合作伙伴。",
     steps: [
@@ -382,7 +382,7 @@ const COPY: Record<Lang, Copy> = {
       { h: "목적지", p: "중앙아시아·러시아" },
     ],
     partnerTitle: "포워더와 함께 일하는 방식",
-    quote: "귀사 고객은 귀사의 고객입니다.",
+    quote: "중립(Neutral) 일본 측 파트너.",
     quoteSub: "일본 측 업무만 맡고, 파트너의 고객에게 직접 영업하지 않습니다.",
     record: "미국·한국·중남미·중국 포워더의 일본 측 파트너를 맡고 있습니다.",
     steps: [
