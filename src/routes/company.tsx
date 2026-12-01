@@ -774,6 +774,12 @@ function CompanyPage() {
                   {EMAIL}
                 </a>
               </dd>
+              <dt className="border-b border-[#eef0f2] py-3 text-[#6b7683]">Web</dt>
+              <dd className="border-b border-[#eef0f2] py-3">
+                <a className="underline hover:text-[#0b2d52]" href="https://jpn.mtlship.com/" target="_blank" rel="noopener">
+                  jpn.mtlship.com
+                </a>
+              </dd>
             </dl>
           </div>
           <div className="flex flex-col justify-center border border-[#d5d9de] bg-[#f7f9fb] px-6 py-7 md:mt-[52px]">

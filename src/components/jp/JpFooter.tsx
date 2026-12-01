@@ -90,6 +90,16 @@ export function JpFooter() {
                         ConCheck — コンテナ作業の証跡
                       </a>
                     </li>
+                    <li>
+                      <a
+                        href="https://jpn.mtlship.com/"
+                        target="_blank"
+                        rel="noopener"
+                        className="text-[12.5px] text-[#3c4652] transition-colors hover:text-[#0b2d52] hover:underline"
+                      >
+                        MTL JAPAN 公式サイト — 国際輸送
+                      </a>
+                    </li>
                   </ul>
                 </>
               )}
@@ -107,7 +117,10 @@ export function JpFooter() {
             <Link to="/about" className="underline hover:text-[#0b2d52]">
               MTL Shipping Agency
             </Link>{" "}
-            が運営しています。日本窓口: MTL JAPAN CO.,LTD.(株式会社脈日通運)
+            が運営しています。日本窓口:{" "}
+            <a href="https://jpn.mtlship.com/" className="underline hover:text-[#0b2d52]">
+              MTL JAPAN CO.,LTD.(株式会社脈日通運)
+            </a>
           </p>
           <p>
             〒102-0073 東京都千代田区九段北1-4-4 九段下ASNビル7F ／ TEL 03-6284-4506 ／ FAX
