@@ -1,6 +1,6 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 
-import { Chip, Em, JpPage, SecTitle } from "@/components/jp/JpPage";
+import { Chip, Em, JpPage, OperatorNote, SecTitle } from "@/components/jp/JpPage";
 import { LoginGate } from "@/components/jp/LoginGate";
 import { SppiChart } from "@/components/jp/SppiChart";
 import {
@@ -161,6 +161,8 @@ export function LogisightJpRates() {
             契約通貨ベースが公表されない系列は「—」。前年同月比のマイナスは「▲」で表す。出典:{" "}
             {SOURCE}。
           </p>
+
+          <OperatorNote task="個別航路の運賃・スペースの見積" />
         </>
       )}
     </JpPage>

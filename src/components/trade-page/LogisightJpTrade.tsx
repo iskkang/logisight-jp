@@ -1,6 +1,6 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 
-import { Chip, JpPage, SecTitle } from "@/components/jp/JpPage";
+import { Chip, JpPage, OperatorNote, SecTitle } from "@/components/jp/JpPage";
 import { LoginGate } from "@/components/jp/LoginGate";
 import { TradeCountryChart, TradeItemChart } from "@/components/jp/TradeChart";
 import {
@@ -146,6 +146,8 @@ export function LogisightJpTrade() {
             ※ 概況品目の大分類。構成比はその月・その方向の合計に対する比率。出典: {SOURCE}{" "}
             概況品別国別表。
           </p>
+
+          <OperatorNote task="品目・仕向地ごとの輸送条件と通関の手配" />
         </>
       )}
     </JpPage>
