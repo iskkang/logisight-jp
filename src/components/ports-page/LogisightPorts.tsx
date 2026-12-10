@@ -1,6 +1,6 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 
-import { Chip, Em, JpPage, SecTitle } from "@/components/jp/JpPage";
+import { Chip, Em, JpPage, OperatorNote, SecTitle } from "@/components/jp/JpPage";
 import { LoginGate } from "@/components/jp/LoginGate";
 import { PortTotalChart, PortYoyChart } from "@/components/jp/PortChart";
 import {
@@ -109,6 +109,8 @@ export function LogisightPorts() {
             外国貿易コンテナ。合計は主要6港の合計であり全国計ではない。前年同月比のマイナスは「▲」で表す。出典:{" "}
             {SOURCE}。
           </p>
+
+          <OperatorNote task="港湾からのドレージ・内陸輸送・通関の手配" />
         </>
       )}
     </JpPage>

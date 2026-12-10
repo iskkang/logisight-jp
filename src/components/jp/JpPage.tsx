@@ -103,6 +103,29 @@ export function ActionNote({ children }: { children: ReactNode }) {
   );
 }
 
+/**
+ * 統計の下に置く、運営会社への1行の導線。数字は「相場はいくらか」までしか言わないので、
+ * 読んだ人が実際の見積・手配に進む入口を、フッターまで送らず数字のすぐ下に置く。
+ * 語尾と行き先はここに固定する —— ページごとに言い回しが変わると、同じ会社への導線だと読めない。
+ * 行き先は MTL JAPAN の相談フォーム。営業文言は足さず、統計の注記と同じ濃さに保つ。
+ */
+export function OperatorNote({ task }: { task: string }) {
+  return (
+    <p className="mt-6 border-t border-[#eef0f2] pt-3 text-[11.5px] leading-[1.9] text-[#6b7683]">
+      {task}は、運営会社{" "}
+      <a
+        href="https://jpn.mtlship.com/#contact"
+        target="_blank"
+        rel="noopener"
+        className="text-[#0b2d52] underline decoration-[#b9c0c8] underline-offset-2 hover:decoration-[#0b2d52]"
+      >
+        MTL JAPAN
+      </a>{" "}
+      にご相談ください。
+    </p>
+  );
+}
+
 /** 実務アクション文の中で、荷主が実際に動かす対象を立てる。 */
 export function Em({ children }: { children: ReactNode }) {
   return <strong className="font-bold text-[#1a1f26]">{children}</strong>;
