@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 
 import { Chip, Em, JpPage } from "@/components/jp/JpPage";
+import { MtlCrossLinkCta } from "@/components/jp/MtlCrossLinkCta";
 import { HS_TERMS } from "@/lib/api/hs-dictionary";
 import { classifyInput, dotted, hsLinesQueryOptions } from "@/lib/api/hs-lines";
 
@@ -112,6 +113,12 @@ export function JpHs() {
           }
         </p>
       </div>
+
+      {/*
+        分類を調べた人が次にやるのは、通関書類の作成と、船積みの手配である。
+        どちらも運営会社の窓口につながるので、注記の下に同じ帯を置く。
+      */}
+      <MtlCrossLinkCta className="mt-10" />
     </JpPage>
   );
 }

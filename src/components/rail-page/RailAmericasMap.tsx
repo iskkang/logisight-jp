@@ -11,6 +11,7 @@ import type { RailCorridorsGeoJSON } from "@/lib/api/rail-map.functions";
 import { STATUS_COLORS } from "@/lib/railMap";
 import { GeoArticleSchema } from "@/components/geo/GeoArticleSchema";
 import { ActionNote, Em } from "@/components/jp/JpPage";
+import { MtlCrossLinkCta } from "@/components/jp/MtlCrossLinkCta";
 
 function formatScore(score: number | null): string {
   return score == null ? "-" : String(score);
@@ -317,6 +318,17 @@ export function RailAmericasMap() {
           </LoginGate>
         </section>
       </div>
+
+      {/*
+        回廊の一覧まで見た人は、その回廊で実際に何日余裕を取るかを知りたい。
+        ただしこのページの下には表しか無く、運営会社の窓口はフッターまで下げると見えない。
+        表の直後に、見積・手配と、書類作成の道具への導線を置く。
+      */}
+      <section className="border-t border-[#d8dfe9] bg-white px-5 py-6">
+        <div className="mx-auto max-w-[1120px]">
+          <MtlCrossLinkCta />
+        </div>
+      </section>
     </main>
   );
 }
