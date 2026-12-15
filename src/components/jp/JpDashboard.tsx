@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 
 import { Chip, JpPage, SecTitle } from "@/components/jp/JpPage";
+import { MtlCrossLinkCta } from "@/components/jp/MtlCrossLinkCta";
 import { Card } from "@/components/jp/ui";
 import {
   formatAsOf,
@@ -185,6 +186,9 @@ export function JpDashboard() {
         ※ 世界の指数は週次、日本の統計は月次で、基準日が揃いません。異なる時点の数値を同一の動きとして
         比較しないでください。両者の関係についても、同時に観測されたという以上のことは述べません。
       </p>
+
+      {/* 数字を見終えた位置。ここから先は運営会社の実務(見積・手配・書類)にだけ繋ぐ。 */}
+      <MtlCrossLinkCta className="mt-6" />
     </JpPage>
   );
 }

@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 
 import { JpPage } from "@/components/jp/JpPage";
+import { MtlCrossLinkCta } from "@/components/jp/MtlCrossLinkCta";
 import type { Article } from "@/lib/api/article";
 import { parseBodyImage } from "@/lib/api/article-image";
 
@@ -131,6 +132,12 @@ export function JpArticle({
           </p>
         )}
       </article>
+
+      {/*
+        記事本文のすぐ下。記事は「何が起きたか」で終わり、原文リンクの先は他社サイトである。
+        読んだ人が日本の荷主として次に動く先(見積・手配・書類)を、原文を開く前に置く。
+      */}
+      <MtlCrossLinkCta className="mt-10 max-w-[760px]" />
 
       {/*
         記事の下に置く転換口。記事は「何が起きたか」で終わるので、読んだ人が自社の数字で

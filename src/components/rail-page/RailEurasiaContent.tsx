@@ -7,6 +7,7 @@ import { eurasiaChartsQueryOptions } from "@/lib/api/eurasia-charts";
 import type { ChartDataset } from "@/lib/api/eurasia-charts";
 import { eurasiaRailBriefQueryOptions } from "@/lib/api/eurasia-rail-brief";
 import { GeoArticleSchema } from "@/components/geo/GeoArticleSchema";
+import { MtlCrossLinkCta } from "@/components/jp/MtlCrossLinkCta";
 import { EurasiaStatisticsPanel } from "@/components/index1520/EurasiaStatisticsPanel";
 import { EuRailTerminals } from "./EuRailTerminals";
 import {
@@ -233,6 +234,12 @@ export function RailEurasiaContent() {
           <div className="src">出典: ERAI (Eurasian Rail Alliance Index) · <a href="https://index1520.com" target="_blank" rel="noopener noreferrer">index1520.com</a> · 鉄道ニュースは <a href="/news?cat=鉄道">ニュース › 鉄道</a></div>
           </>
           )}
+
+          {/*
+            タブ(Index / Statistics / Terminals)の外側に置く。どのタブを見ていても、
+            回廊の数字を読んだ後の行き先が同じ位置にある。
+          */}
+          <MtlCrossLinkCta className="mt-9" />
         </div>
       </div>
     </div>
